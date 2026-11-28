@@ -3,6 +3,50 @@
 A note on every trade, winners and losers: what happened and why. **Rules stay unchanged until the weekly review**, so we judge
 them on a week of trades rather than one loss. First review: **Saturday 14 November 2026** (covering 6–13 Nov).
 
+## Weekly review — 28 Nov 2026 (24–28 Nov)
+
+**Rules:**
+- Drop at least 2% from a peak at least 1h old; stop at least 2% above the peak.
+- Up to 3 open shorts. Paul kept 3 on 24 Nov rather than the 1 that was recommended.
+- Live all week. On 24 Nov the day-start pot was reset from $5.86 to $30.02.
+
+**Live: 7 trades. 5 won, 1 flat 24h exit, 1 stop: +3.53R, +$3.51.** The pot went from $30.02 to $33.53 (+11.7%).
+- **Winners:** USUAL, BLUR and MELANIA each made about 1R or more; SKY made +0.98R and GOAT +0.34R (TP1, then the 24h
+  exit). Six hours after each exit, four of the five were 8–10% below our entry, so the shorts were right.
+- **The only stop, XTEN (−1.09R):** a fast second spike. See the note below.
+- **No losses came together.** XTEN was stopped while MELANIA was open, but MELANIA went on to TP2.
+
+**Was keeping 3 open shorts right this week? Yes.**
+- With a limit of 1, the bot would have skipped USUAL, BLUR, XPL, XTEN and SKY.
+- It would have kept +1.41R (+$1.88), against the +3.53R (+$3.51) it actually made. The extra slots added +2.1R.
+- The 22–23 Nov losses show the other side: when shorts lose together, more slots cost more. The backtest still
+  favours 1 (+14.4R against +8.8R over 120 days), but this week favours 3. Keep watching.
+
+**Blocked-setup log, 24–28 Nov:** 10 setups scored 55+ but were blocked by the rolled-over rule. Together they made
++0.38R.
+- The 3 that a 1% rule would have taken made **−0.29R** (1 of 3 won), so the 2% rule cost nothing this week.
+- The 7 blocked by any rule (peak under 1h old, or less than 1% off it) made +0.67R.
+- Three high scorers on 25 Nov at 23:00 (MINA 73, RUNE 73, VVV 63) would all have been stopped.
+
+**Funding and OI:**
+- SKY had strongly **negative** funding (−0.016%/h, so shorts were paying) and still won.
+- That's the second negative-funding case after CASHCAT (lost, 16 Nov). One win and one loss is no pattern.
+
+**What it means:**
+- Across the two live weeks on the 2% rule (18–28 Nov), the bot has made 18 trades: 13 won, 1 flat and 4 stopped,
+  **+6.4R** in total.
+- Outside the 22–23 Nov BTC spike, only XTEN was stopped.
+- The rules are working. **No change recommended.**
+
+**Note on my own figures:** when I check a trade, the hourly candle containing the entry can include highs reached
+*after* entry. That made XTEN's peak look minutes old. The bot's own check was right: the peak was 1h+ old. Peak ages
+and drops in these notes are approximate for entries late in an hour.
+
+Next review: **Saturday 5 Dec.** Check:
+- whether losses come in clusters (the case for max 1 open short);
+- negative funding at entry;
+- fast second spikes (XTEN, CASHCAT, SOPH).
+
 ## Weekly review — 21 Nov 2026, written late on 24 Nov (17–23 Nov)
 
 **Rules this week:**
@@ -130,6 +174,42 @@ peak. Paul first picked 2%, then chose 1% because **total profit matters more to
 run**. It's the best total in the backtest (+16.0R against +10.3R for 2%), but it has a deeper worst run (−18.9R,
 about −$57 at today's sizes). The blocked-setup log keeps running, but now only catches setups less than 1% off the
 peak or with a peak under 1h old. Next review: Saturday 21 Nov.
+
+## Live trade notes, 24–28 Nov
+| Coin | Entry → exit (UTC) | Score | Peak / drop (approx.) | TP1 R | Best | Result |
+|---|---|---|---|---|---|---|
+| USUAL | 25 Nov 07:10 → 07:40 | 55 | 1h / −3.2% | 0.83 | 1.29 | TP1 + TP2 in 30 min, +1.06R, +$1.13 |
+| GOAT | 25 Nov 07:01 → 26 Nov 07:05 | 60 | 2h / −6.8% | 0.50 | 0.88 | TP1 + 24h exit, +0.34R, +$0.69 |
+| BLUR | 25 Nov 20:01 → 26 Nov 14:10 | 55 | 1h / −3.3% | 0.97 | 1.96 | TP1 + TP2, +1.37R, +$2.09 |
+| XPL | 25 Nov 20:41 → 26 Nov 20:45 | 60 | 2h / −2.3% | 0.58 | 0.53 | 24h exit, −0.20R, −$0.34 |
+| MELANIA | 27 Nov 16:10 → 28 Nov 04:45 | 60 | 1h / −2.2% | 0.56 | 2.03 | TP1 + TP2, +1.07R, +$1.19 |
+| XTEN | 27 Nov 17:21 → 18:01 | 58 | 1.2h / −6.3% | 0.61 | 0.11 | **Stop, −1.09R, −$2.44** |
+| SKY | 28 Nov 00:51 → 06:55 | 58 | 3h / −3.1% | 0.92 | 1.12 | TP1 + TP2, +0.98R, +$1.19 |
+
+- **BLUR:** the best trade of the week. It was up +31.9% in 24h, the biggest pump of the week. Price was 3.3% off a
+  1h-old peak and OI was falling (−1.3% in 1h). It reached 1.96R at best and was 9.7% below entry six hours after the
+  exit. BLUR also won on 21 Nov, so it's a repeat winner.
+- **USUAL:** reached TP2 within 30 minutes. It lost on 9 Nov, when the old rule shorted it only 1.9% off the peak.
+  This time it was 3.2% off.
+- **GOAT:**
+  - It was 6.8% off the peak, so the stop sat 9.1% away and TP1 was only 0.50R. TP1 filled; then it drifted, and the
+    rest closed on the 24h limit.
+  - **Same lesson as MELANIA on 19 Nov:** deep drops mean wide stops and small rewards. A small win, but a win.
+- **XPL:** a large coin ($24.9M OI, $429k/h volume) that went nowhere in 24h (best 0.53R) and closed flat, −0.20R.
+  Large, slow coins have now done this twice (VVV 15 Nov lost).
+- **MELANIA:** a clean trade, reaching 2.03R at best. It's another repeat coin; the 19 Nov MELANIA was a flat 24h exit.
+- **XTEN, the stop:**
+  - **Entry:** 17:21 at 0.16411. The peak (0.1752) was at 16:10, so price was 6.3% off a 1h-old peak and passed the
+    rule. The stop was 0.1787 (2% above the peak).
+  - **What happened:** it held for 10 minutes, then spiked again. It reached 0.1756 at 17:30, 0.1786 at 17:35 and
+    0.1822 at 17:55, and the stop filled at 0.1799 (0.7% slippage). Six hours later it was back at 0.1604, below our
+    entry.
+  - **Lesson:** a third case of a fast second spike, after SOPH on 13 Nov and CASHCAT on 16 Nov. The stop above the
+    peak got hit, and then the short idea came good. A deep drop just after a sharp pump doesn't mean the pump is over.
+- **SKY:**
+  - **Funding was strongly negative** (−0.016%/h, so shorts were paying) and OI was rising (+1.7% in 1h), the
+    opposite of the usual good setup. It still reached TP2 in 6 hours.
+  - It was one of the near-misses at score 53 earlier in the day.
 
 ## Live on the 2% rule, 18–23 Nov: trade notes
 Live trades are listed by close time. Columns:
@@ -458,6 +538,13 @@ the bug fixed 8 Nov); the 9 Nov paper trades BOME, AVAX and MET all reached TP2.
 | 23 Nov | STBL | live | 61 | TP1 + break-even | +0.22 | +$0.48 |
 | 23 Nov | JTO | live | 56 | Stop | −1.03 | −$5.36 |
 | 23 Nov | NEAR | live | 56 | Stop | −1.16 | −$3.33 |
+| 25 Nov | USUAL | live | 55 | TP1 + TP2 | +1.06 | +$1.13 |
+| 26 Nov | GOAT | live | 60 | TP1 + 24h exit | +0.34 | +$0.69 |
+| 26 Nov | BLUR | live | 55 | TP1 + TP2 | +1.37 | +$2.09 |
+| 26 Nov | XPL | live | 60 | 24h exit | −0.20 | −$0.34 |
+| 27 Nov | XTEN | live | 58 | Stop | −1.09 | −$2.44 |
+| 28 Nov | MELANIA | live | 60 | TP1 + TP2 | +1.07 | +$1.19 |
+| 28 Nov | SKY | live | 58 | TP1 + TP2 | +0.98 | +$1.19 |
 
 ## Backtest (run 8 Nov 2026): 120 days, 177 coins
 
