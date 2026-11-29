@@ -13,7 +13,7 @@
       "coin": "MNT",
       "score": 56,
       "entry": 0.38808,
-      "stop": 0.4043,
+      "stop": 0.38769,
       "tp1": 0.37828,
       "tp2": 0.37068,
       "stop0": 0.4043,
@@ -28,7 +28,8 @@
       "oi_chg_1h_pct": -0.37,
       "live": true,
       "size": 108.0,
-      "network": "mainnet"
+      "network": "mainnet",
+      "tp1_hit": true
     }
   ],
   "closed": [
@@ -995,27 +996,7 @@
   "warned_today": {
     "connection": "2026-11-06"
   },
-  "blocked_open": [
-    {
-      "coin": "MNT",
-      "score": 65,
-      "entry": 0.39106,
-      "stop": 0.3991503571428572,
-      "stop0": 0.3991503571428572,
-      "tp1": 0.38448252,
-      "tp2": 0.37851,
-      "stop_new_rule": 0.4045524,
-      "entry_ms": 1795888248135,
-      "entry_time": "2026-11-28T17:50:48.135262+00:00",
-      "change_24h": 5.59,
-      "hours_since_peak": 0,
-      "drop_from_peak": -1.4,
-      "old_rule_ok": false,
-      "funding": -0.0001716274,
-      "oi_usd": 1766659,
-      "oi_chg_1h_pct": 2.97
-    }
-  ],
+  "blocked_open": [],
   "blocked_today": [],
   "blocked_closed": [
     {
@@ -2859,6 +2840,31 @@
       "exit_time": "2026-11-28T05:01:03.054851+00:00",
       "exit_reason_new_stop": "TP1 + TP2",
       "r_new_stop": 0.85
+    },
+    {
+      "coin": "MNT",
+      "score": 65,
+      "entry": 0.39106,
+      "stop": 0.3991503571428572,
+      "stop0": 0.3991503571428572,
+      "tp1": 0.38448252,
+      "tp2": 0.37851,
+      "stop_new_rule": 0.4045524,
+      "entry_ms": 1795888248135,
+      "entry_time": "2026-11-28T17:50:48.135262+00:00",
+      "change_24h": 5.59,
+      "hours_since_peak": 0,
+      "drop_from_peak": -1.4,
+      "old_rule_ok": false,
+      "funding": -0.0001716274,
+      "oi_usd": 1766659,
+      "oi_chg_1h_pct": 2.97,
+      "exit": 0.37851,
+      "exit_reason": "TP1 + TP2",
+      "r": 1.18,
+      "exit_time": "2026-11-29T09:50:46.694360+00:00",
+      "exit_reason_new_stop": "TP1 + TP2",
+      "r_new_stop": 0.71
     }
   ],
   "oi_hist": {}
