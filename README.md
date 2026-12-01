@@ -96,7 +96,7 @@ In live mode each alert:
 2. places a reduce-only **stop-loss** for the whole position straight away
    (if the stop is rejected, the position is closed immediately)
 3. places two reduce-only take-profits: **half at TP1** (nearest strong support at least 1.5× the stop distance below entry) and
-   **half at TP2** (next strong support below, else twice TP1's distance; max −20%).
+   **half at TP2** (first strong support at least 2.5× the stop distance below, else exactly 2.5R; max −20%).
    Trades too small to split (either half under $10) use one TP1 for the whole position.
 4. once TP1 fills, the stop on the other half moves to **break-even** (0.1% below entry, covering fees),
    keeping TP2 in place. It moves only once price is at least 0.3% below that level; if price has bounced
