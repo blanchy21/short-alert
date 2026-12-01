@@ -62,7 +62,8 @@ TP1_CLOSE_FRACTION = 0.5      # take half at TP1, the rest at TP2
 BREAKEVEN_PCT = 0.1           # after TP1, stop moves to 0.1% below entry (covers both fees)
 BREAKEVEN_MARGIN_PCT = 0.3    # ...but only once price is at least 0.3% below that level (else it fires at once)
 OLD_MAX_DROP_FROM_PEAK = -1.0 # the rule before 9 Nov 2026; used only to label blocked setups in the log
-MIN_TP1_R = 0.75              # TP1 at least 0.75x the stop distance below entry; closer supports are skipped
+MIN_TP1_R = 1.5               # TP1 at least 1.5x the real stop distance below entry (0.75x before widening until 1 Dec 2026)
+MIN_TP2_R = 2.5               # TP2 at least 2.5x the real stop distance below entry (added 1 Dec 2026, TP study)
 EXCLUDED_COINS = {"BTC", "ETH"}
 MIN_FUNDING = -0.0002         # hourly rate (-0.02%/h); skip if more negative (shorts paying heavily)
 OI_HISTORY_MS = 2 * 3_600_000 # keep 2h of open-interest snapshots per candidate coin (log only, for the review)
@@ -216,29 +217,33 @@ def trade_levels(candles: list, peak_price: float | None = None) -> dict:
     atr = calc_atr(candles)
     stop = entry + STOP_ATR_MULT * atr if atr else entry * 1.02
     stop = min(stop, entry * (1 + MAX_STOP_PCT / 100))
-
-    sr = get_all_sr_levels(candles)
-    # Supports closer than MIN_TP1_R x the stop distance are skipped: a TP1 next to entry earns less than fees
-    min_tp1 = entry - MIN_TP1_R * (stop - entry)
-    strong = [s for s in sr.get("supports", []) if s["strength"] >= 2 and s["price"] <= min_tp1]
-    if strong:
-        tp1, tp1_src = strong[0]["price"], strong[0]["type"]
-    else:
-        tp1, tp1_src = min(entry - 2 * atr if atr else entry * 0.97, min_tp1), "2x ATR"
-    if tp1 < entry * (1 - MAX_TP_PCT / 100):
-        tp1, tp1_src = entry * (1 - MAX_TP_PCT / 100), f"-{MAX_TP_PCT:.0f}% cap"
-    # TP2: next strong support below TP1 (at least 0.5% further), else twice TP1's distance
-    deeper = [s for s in strong if s["price"] < tp1 * 0.995]
-    if deeper:
-        tp2, tp2_src = deeper[0]["price"], deeper[0]["type"]
-    else:
-        tp2, tp2_src = entry - 2 * (entry - tp1), "2x TP1 distance"
-    if tp2 < entry * (1 - MAX_TP_PCT / 100):
-        tp2, tp2_src = entry * (1 - MAX_TP_PCT / 100), f"-{MAX_TP_PCT:.0f}% cap"
     # Stop clear of the pump peak: retests of a fresh high often wick just past it (W, MET, BIO).
-    # Applied after the targets are chosen, as in the backtest that tested it.
     if peak_price and STOP_ABOVE_PEAK_PCT:
         stop = min(max(stop, peak_price * (1 + STOP_ABOVE_PEAK_PCT / 100)), entry * (1 + MAX_STOP_PCT / 100))
+
+    sr = get_all_sr_levels(candles)
+    # Targets are measured against the real (final) stop. Before 1 Dec 2026 TP1 was at least 0.75x the
+    # ATR stop, so after widening it sat near 0.6R: winners averaged +0.7R against -1.1R losses.
+    # Pumped coins fall through nearby supports, so the targets skip them (backtest/tp_study.py).
+    risk = stop - entry
+    min_tp1 = entry - MIN_TP1_R * risk
+    min_tp2 = entry - MIN_TP2_R * risk
+    strong = [s for s in sr.get("supports", []) if s["strength"] >= 2]
+    c1 = [s for s in strong if s["price"] <= min_tp1]
+    if c1:
+        tp1, tp1_src = c1[0]["price"], c1[0]["type"]
+    else:
+        tp1, tp1_src = min_tp1, f"{MIN_TP1_R:g}R"
+    if tp1 < entry * (1 - MAX_TP_PCT / 100):
+        tp1, tp1_src = entry * (1 - MAX_TP_PCT / 100), f"-{MAX_TP_PCT:.0f}% cap"
+    # TP2: first strong support at least MIN_TP2_R below entry (and 0.5% below TP1), else exactly MIN_TP2_R
+    c2 = [s for s in strong if s["price"] <= min(min_tp2, tp1 * 0.995)]
+    if c2:
+        tp2, tp2_src = c2[0]["price"], c2[0]["type"]
+    else:
+        tp2, tp2_src = min(min_tp2, tp1 * 0.995), f"{MIN_TP2_R:g}R"
+    if tp2 < entry * (1 - MAX_TP_PCT / 100):
+        tp2, tp2_src = entry * (1 - MAX_TP_PCT / 100), f"-{MAX_TP_PCT:.0f}% cap"
     resist = sr.get("resistances", [])
     return {
         "entry": entry, "stop": stop, "tp1": tp1, "tp1_src": tp1_src,

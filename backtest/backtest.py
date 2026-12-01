@@ -139,11 +139,12 @@ def setup_at(win, v, key):
         return None
     if v["no_retest_h"] and max(float(c["h"]) for c in win[-v["no_retest_h"]:]) >= sd["peak_price"] * 0.99:
         return None
-    lk = ("lv", v["tp1_floor_r"])
+    lk = ("lv", v["tp1_floor_r"], v["stop_peak_buffer"])
     if lk not in MEMO[key][1]:
-        saved, sa.MIN_TP1_R = sa.MIN_TP1_R, v["tp1_floor_r"]
-        MEMO[key][1][lk] = sa.trade_levels(win)
-        sa.MIN_TP1_R = saved
+        saved = sa.MIN_TP1_R, sa.STOP_ABOVE_PEAK_PCT
+        sa.MIN_TP1_R, sa.STOP_ABOVE_PEAK_PCT = v["tp1_floor_r"], (v["stop_peak_buffer"] or 0)
+        MEMO[key][1][lk] = sa.trade_levels(win, sd["peak_price"])   # targets measured on the real stop
+        sa.MIN_TP1_R, sa.STOP_ABOVE_PEAK_PCT = saved
     lv = dict(MEMO[key][1][lk])
     if lv["tp1"] >= lv["entry"]:
         return None

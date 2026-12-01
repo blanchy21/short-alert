@@ -8,7 +8,7 @@ Hourly moon-dump short alerts for Hyperliquid, sent to Telegram. Paper mode by d
   - rolled over = peak at least 1h ago and price at least 2% below it (3% on 9-14 Nov 2026, 1% on 14-16 Nov); stop at least 2% above the peak
     (setups scoring 55+ that this rule blocks are logged and followed on paper, for review: no orders, no alerts)
   - no new shorts while BTC is above a rising 4h EMA21
-  - stop 1.5× ATR but at least 2% above the pump peak (max 10%), TP1 at the nearest strong support at least 0.75× the stop distance away (else 2× ATR)
+  - stop 1.5× ATR but at least 2% above the pump peak (max 10%), TP1 at the nearest strong support at least 1.5× the stop distance below entry, TP2 at least 2.5× (else exactly 1.5R / 2.5R; measured on the final stop since 1 Dec 2026)
   - one alert per coin per day, 24h max hold; half off at TP1, stop to break-even, rest at TP2
   - sizing and caps matched to Grokbot's Short Seller (see below)
 - `state/state.json` — the paper-trade log (open, closed, near-misses). Committed back after each run.
@@ -95,7 +95,7 @@ In live mode each alert:
 1. opens a market short at that size
 2. places a reduce-only **stop-loss** for the whole position straight away
    (if the stop is rejected, the position is closed immediately)
-3. places two reduce-only take-profits: **half at TP1** (nearest strong support at least 0.75× the stop distance below entry) and
+3. places two reduce-only take-profits: **half at TP1** (nearest strong support at least 1.5× the stop distance below entry) and
    **half at TP2** (next strong support below, else twice TP1's distance; max −20%).
    Trades too small to split (either half under $10) use one TP1 for the whole position.
 4. once TP1 fills, the stop on the other half moves to **break-even** (0.1% below entry, covering fees),

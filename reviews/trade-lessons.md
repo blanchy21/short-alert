@@ -68,7 +68,8 @@ do they take support and resistance into account?
   widened above the peak.
 - TP2 = the first strong support at least **2.5×** below. Fall back to exactly 1.5R / 2.5R where there's no support.
 - Everything else stays the same: half at TP1, break-even stop after TP1, 24h exit, stop 2% above the peak.
-- **Not changed until Paul approves:** this is a live-money rule change.
+- **Approved by Paul and switched on 1 Dec 2026** (`MIN_TP1_R = 1.5`, `MIN_TP2_R = 2.5` in short_alert.py). The
+  live code reproduces the study exactly: +21.0R over the 125 days. Judge it at the 5 Dec and 12 Dec reviews.
 
 ### Trades since the 28 Nov review: 8 live trades, 4 won, 4 stopped, −2.41R, −$2.05
 | Coin | Entry → exit (UTC) | Score | TP1 R | Best R | Result |
