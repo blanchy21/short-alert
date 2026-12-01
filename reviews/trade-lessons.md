@@ -71,6 +71,21 @@ do they take support and resistance into account?
 - **Approved by Paul and switched on 1 Dec 2026** (`MIN_TP1_R = 1.5`, `MIN_TP2_R = 2.5` in short_alert.py). The
   live code reproduces the study exactly: +21.0R over the 125 days. Judge it at the 5 Dec and 12 Dec reviews.
 
+### Max open shorts with the new targets (backtest, 1 Dec, at Paul's request)
+Same 125 days, the new TP1 ≥ 1.5R / TP2 ≥ 2.5R targets:
+
+| Cap | Trades | Win % | Total R | Avg R per trade | Worst run | 18h / 30h hold |
+|---|---|---|---|---|---|---|
+| Max 3 (live) | 118 | 54% | +21.0 | +0.18 | −10.8R | +14.5 / +11.9 |
+| Max 2 | 94 | 57% | +22.4 | +0.24 | −8.6R | +13.6 / +16.4 |
+| Max 1 | 56 | 61% | +19.8 | +0.35 | **−2.8R** | +14.0 / +16.0 |
+
+- **On total R it's a draw.** Reversing the coin order gave max 1 +22.9R and max 3 +20.0R. A random coin order gave
+  max 1 +21.3R and max 3 +19.5R. Max 2 swung between +16.2R and +22.4R.
+- **The difference is the losing runs:** max 1's worst run was −2.7R to −2.8R in every ordering, against about −11R
+  for max 3. At 10% risk per trade, an 11-loss run takes the pot down by about two thirds.
+- **Not changed:** Paul decides on the cap.
+
 ### Trades since the 28 Nov review: 8 live trades, 4 won, 4 stopped, −2.41R, −$2.05
 | Coin | Entry → exit (UTC) | Score | TP1 R | Best R | Result |
 |---|---|---|---|---|---|
