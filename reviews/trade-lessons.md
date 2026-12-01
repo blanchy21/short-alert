@@ -3,6 +3,104 @@
 A note on every trade, winners and losers: what happened and why. **Rules stay unchanged until the weekly review**, so we judge
 them on a week of trades rather than one loss. First review: **Saturday 14 November 2026** (covering 6–13 Nov).
 
+## Take-profit review — 1 Dec 2026 (trades 29 Nov–1 Dec, plus a TP study at Paul's request)
+
+**Paul's question:** one losing trade seems to cost more than a couple of winners make. Are the take-profits right, and
+do they take support and resistance into account?
+
+**Short answer: Paul is right. The targets are too close.** The stop is fine; the targets give back most of the move.
+
+**The live numbers, 18 Nov–1 Dec (26 trades on the 2% rule):**
+- TP1 was hit 16 times and TP2 10 times. 8 trades were full stops; 2 were flat 24h exits.
+- **Average winner +0.69R (+$1.18). Average stop −1.08R (−$2.57).** One stop wipes out about two winners in dollars.
+- With wins that small, the bot needs to win 61% of trades just to break even. It won 62%, so: **+2.96R but −$0.75**
+  in all. The dollar figure is worse than the R because the biggest stops (22–23 Nov) came when the pot, and so the
+  risk per trade, was largest.
+- Even the TP1 + TP2 winners averaged only +0.90R. With half closed at TP1 and half at TP2, the best a trade usually
+  made was about 0.8–1.0R.
+
+**Why the targets are close:**
+- **They do use support zones already.** TP1 is the first strong support (24h low, pivot S1–S3, Fib 38–79%, swing
+  lows, VWAP) at least 0.75× the stop distance below entry, and TP2 is the next one.
+- **But the 0.75R floor is measured before the stop is widened** to 2% above the peak. Measured against the real
+  stop, TP1 sat at a median of **0.6R** in live trades (0.77R in the backtest), and TP2 at about 1.1R.
+- **A freshly pumped coin falls straight through nearby supports.** After most winners, price was another 5–12% lower
+  six hours after we'd closed (FOGO −12%, 2Z −4.5%, and the 24–28 Nov winners 8–10%).
+- **Resistance is already handled.** The stop sits 2% above the pump peak, the main resistance. Winners rarely come
+  near it: in the backtest, half never went more than 0.29R against us, and 80% stayed within 0.61R. Tightening the
+  stop was tested before (1% above the peak) and did worse.
+
+**Backtest: 125 days to 1 Dec, 177 coins, same entries, only the exits changed** (R after fees, max 3 open):
+
+| Exits | Trades | Win % | Avg win | Avg loss | TP1 hit | Total R | Worst run |
+|---|---|---|---|---|---|---|---|
+| **Live now** (support TP1 ≥ 0.75R before widening; half at TP1, half at TP2) | 122 | 58% | +0.73 | −0.89 | 54% | **+6.4** | −11.6 |
+| All out at TP1 | 129 | 60% | +0.69 | −0.87 | 56% | +8.2 | −11.3 |
+| Support TP1 ≥ 1R, TP2 ≥ 2R (real stop) | 118 | 54% | +0.93 | −0.86 | 34% | +12.6 | −12.2 |
+| Support TP1 ≥ 1.25R, TP2 ≥ 2R | 118 | 54% | +1.01 | −0.86 | 31% | +18.1 | −11.3 |
+| **Support TP1 ≥ 1.5R, TP2 ≥ 2.5R** | 118 | 54% | **+1.07** | −0.88 | 27% | **+21.0** | −10.8 |
+| No targets: stop or 24h exit | 118 | 53% | +1.15 | −0.87 | — | +22.6 | −11.6 |
+| Skip the trade if a strong support is within 0.5R | 48 | 50% | +0.96 | −0.98 | 50% | −0.6 | −8.4 |
+| Runner trailing 1R after TP1 | 119 | 58% | +0.78 | −0.89 | 54% | +9.3 | −12.2 |
+| No re-short of a coin for 24h after a stop | 119 | 58% | +0.73 | −0.89 | 54% | +5.8 | −11.8 |
+
+- **Is it a fluke of the 24h hold? No.** I re-ran every version with 12h, 18h, 24h, 30h and 36h holds. TP1 ≥ 1.5R /
+  TP2 ≥ 2.5R beat the live targets at every one (+14.5R vs +7.1R at 18h, +11.9R vs +0.6R at 30h), and in both halves
+  of the period (+6.9R / +14.1R vs +1.4R / +5.0R).
+- "No targets" did slightly better at exactly 24h but fell apart at 12h (+0.8R), so it isn't recommended. Keeping
+  targets banks half the profit on the way.
+- Skipping trades with support just below did worse, not better: pumped coins break those supports.
+- **On our own 26 live trades** (replayed on 5-minute candles, stop and entry unchanged): TP1 = 1.5R / TP2 = 2.5R
+  would have made **about +10.1R instead of +2.96R, roughly +$11.8 instead of −$0.75**. It would have done worse on
+  4 trades: STBL would have been stopped instead of banking TP1, and MNT, GOAT and 2Z would have made a little less. It
+  would have done better on 10, mostly by nearly doubling the R on STRK, SYRUP, ETHFI, USUAL, MELANIA, SKY and FOGO. The
+  replay ignores stop slippage (about −0.05 to −0.15R per stop in practice), so the true gain is a little smaller.
+
+**What changes if we do this:**
+- Fewer trades hit TP1 (about 27% instead of 54%), so **more trades will end on the 24h exit**, and the win rate
+  dips from about 58% to 54%.
+- In exchange, **the average winner goes from about +0.7R to about +1.1R**, bigger than the average loss. The bot
+  no longer needs to win 6 trades in 10.
+- Some trades that used to bank a small TP1 and then come back (STBL-type) will become full stops.
+
+**Recommendation:**
+- TP1 = the first strong support at least **1.5×** the real stop distance below entry, measured after the stop is
+  widened above the peak.
+- TP2 = the first strong support at least **2.5×** below. Fall back to exactly 1.5R / 2.5R where there's no support.
+- Everything else stays the same: half at TP1, break-even stop after TP1, 24h exit, stop 2% above the peak.
+- **Not changed until Paul approves:** this is a live-money rule change.
+
+### Trades since the 28 Nov review: 8 live trades, 4 won, 4 stopped, −2.41R, −$2.05
+| Coin | Entry → exit (UTC) | Score | TP1 R | Best R | Result |
+|---|---|---|---|---|---|
+| MNT | 29 Nov 01:15 → 30 Nov 01:20 | 56 | 0.60 | 0.99 | TP1 + 24h exit, +0.38R, +$0.66 |
+| CASHCAT | 29 Nov 21:15 → 30 Nov 01:50 | 58 | 0.93 | 0.61 | **Stop, −1.04R, −$1.54** |
+| FOGO | 29 Nov 21:15 → 30 Nov 09:40 | 65 | 0.69 | 0.88 | TP1 + break-even, +0.33R, +$0.64 |
+| CASHCAT | 30 Nov 02:01 → 02:45 | 65 | 1.12 | 0.26 | **Stop, −1.06R, −$1.42** |
+| PONS | 30 Nov 01:35 → 23:45 | 55 | 1.02 | 1.04 | TP1 + break-even, +0.47R, +$0.63 |
+| USELESS | 30 Nov 12:11 → 23:05 | 61 | 1.09 | 0.61 | **Stop, −1.06R, −$1.10** |
+| MET | 1 Dec 00:51 → 03:10 | 65 | 1.67 | 0.12 | **Stop, −1.04R, −$1.02** |
+| 2Z | 30 Nov 18:01 → 1 Dec 14:40 | 65 | 0.55 | 0.69 | TP1 + TP2, +0.61R, +$1.10 |
+
+- **CASHCAT, twice:**
+  - Both times it was 2.6–2.7% off a fresh peak, and both times it pumped again: it was +19% and +16% above our
+    entries six hours later.
+  - The second short came 4h after the first stop, on a new Dublin day, so the once-a-day rule didn't block it.
+  - CASHCAT has now been stopped 3 times (16, 29 and 30 Nov). A 24h or 48h no-re-short rule was tested and didn't
+    help overall (+5.8R / +5.1R vs +6.4R), so CASHCAT is just a strong runner, not a rule gap.
+- **USELESS:** the same second-wave pump (+16% six hours later). It won on 19 Nov.
+- **MET:** stopped by a wick 0.2% past the stop at 03:05. It was back below our entry within hours (−1.2% low). This
+  was bad luck on the wick, not a bad short. It's the 4th fast second spike (with XTEN, CASHCAT and SOPH).
+- **The four winners all banked TP1 and then gave most of the move back to the targets or the 24h exit:**
+  - **FOGO** closed at +0.33R, then fell to 12% below our entry within 6 hours.
+  - **MNT** reached 0.99R, just short of TP2 at 1.07R, and closed at +0.38R on the 24h exit.
+  - **PONS** hit TP1 at its best point (1.04R), and the rest closed at break-even.
+  - These are the trades the take-profit study above is about.
+- **Funding:** MNT and 2Z had negative funding (shorts paying) and both won. That's 3 wins and 1 loss on negative
+  funding so far; still no pattern.
+- **Clusters:** the two 30 Nov stops (CASHCAT, USELESS) came 21 hours apart, so they weren't one move against all
+  shorts. Max 3 open shorts cost nothing extra here.
+
 ## Weekly review — 28 Nov 2026 (24–28 Nov)
 
 **Rules:**
@@ -545,6 +643,14 @@ the bug fixed 8 Nov); the 9 Nov paper trades BOME, AVAX and MET all reached TP2.
 | 27 Nov | XTEN | live | 58 | Stop | −1.09 | −$2.44 |
 | 28 Nov | MELANIA | live | 60 | TP1 + TP2 | +1.07 | +$1.19 |
 | 28 Nov | SKY | live | 58 | TP1 + TP2 | +0.98 | +$1.19 |
+| 30 Nov | MNT | live | 56 | TP1 + 24h exit | +0.38 | +$0.66 |
+| 30 Nov | CASHCAT | live | 58 | Stop | −1.04 | −$1.54 |
+| 30 Nov | CASHCAT | live | 65 | Stop | −1.06 | −$1.42 |
+| 30 Nov | FOGO | live | 65 | TP1 + break-even | +0.33 | +$0.64 |
+| 30 Nov | USELESS | live | 61 | Stop | −1.06 | −$1.10 |
+| 30 Nov | PONS | live | 55 | TP1 + break-even | +0.47 | +$0.63 |
+| 1 Dec | MET | live | 65 | Stop | −1.04 | −$1.02 |
+| 1 Dec | 2Z | live | 65 | TP1 + TP2 | +0.61 | +$1.10 |
 
 ## Backtest (run 8 Nov 2026): 120 days, 177 coins
 
