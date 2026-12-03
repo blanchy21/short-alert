@@ -3,6 +3,29 @@
 A note on every trade, winners and losers: what happened and why. **Rules stay unchanged until the weekly review**, so we judge
 them on a week of trades rather than one loss. First review: **Saturday 14 November 2026** (covering 6–13 Nov).
 
+## Live trade notes on the new targets (from 1 Dec 15:35)
+| Coin | Entry → exit (UTC) | Score | Real peak age | TP1 / TP2 R | Best R | Result |
+|---|---|---|---|---|---|---|
+| PNUT | 2 Dec 13:01 → 14:05 | 55 | 51 min | 1.50 / 2.49 | 0.21 | **Stop, −1.10R, −$1.08** |
+| USELESS | 2 Dec 21:01 → 3 Dec 12:15 | 65 | 21 min | 1.87 / 2.50 | 2.71 | TP1 + TP2, **+2.19R, +$2.47** |
+| ALGO | 3 Dec 09:10 → 11:55 | 55 | 26 min | 1.50 / 2.25 | 0.44 | **Stop, −1.07R, −$2.90** |
+| STRK | 3 Dec 12:01 → 13:01 | 58 | 6 min | 1.96 / 2.50 | 0.54 | **Stop, −1.08R, −$2.11** |
+
+- **USELESS shows what the new targets are for.** It reached 2.71R and banked +2.19R, the biggest R of any live trade.
+  Under the old targets it would have closed at about +1R. Six hours later it was 11.5% below our entry.
+- **ALGO and STRK were the fast second spike again.** Both pumped hard after our stops: ALGO went +20% and STRK +24%
+  above our entries, and they're now +33% and +47% in 24h. PNUT was stopped and then drifted back below entry.
+- **New finding: the "peak at least 1h old" rule is often minutes, not an hour.**
+  - The bot counts hours on hourly candles. A peak at 11:50 sits in the 11:00 candle, so at 12:01 the bot sees it as
+    "1h ago". STRK was shorted 6 minutes after its real peak, USELESS 21 minutes after and ALGO 26 minutes after.
+  - The backtest enters at hourly closes, so its peaks are always 60+ minutes old. **Live isn't trading the rule the
+    backtest tested.**
+  - Across the 30 live trades since 18 Nov (checked on 5-minute candles): 14 came less than 60 minutes after the real
+    peak. 7 won, and together they made −0.21R. The 16 that came 60+ minutes after won 11 times and made +2.11R. It's
+    a small sample, but it fits the fast-second-spike losses (STRK, CASHCAT, ALGO, PNUT).
+  - **Suggested fix (not applied):** measure the peak's age on 5-minute candles and require 60+ real minutes. That
+    makes live match the backtest.
+
 ## Take-profit review — 1 Dec 2026 (trades 29 Nov–1 Dec, plus a TP study at Paul's request)
 
 **Paul's question:** one losing trade seems to cost more than a couple of winners make. Are the take-profits right, and
@@ -667,6 +690,10 @@ the bug fixed 8 Nov); the 9 Nov paper trades BOME, AVAX and MET all reached TP2.
 | 30 Nov | PONS | live | 55 | TP1 + break-even | +0.47 | +$0.63 |
 | 1 Dec | MET | live | 65 | Stop | −1.04 | −$1.02 |
 | 1 Dec | 2Z | live | 65 | TP1 + TP2 | +0.61 | +$1.10 |
+| 2 Dec | PNUT | live | 55 | Stop | −1.10 | −$1.08 |
+| 3 Dec | USELESS | live | 65 | TP1 + TP2 | +2.19 | +$2.47 |
+| 3 Dec | ALGO | live | 55 | Stop | −1.07 | −$2.90 |
+| 3 Dec | STRK | live | 58 | Stop | −1.08 | −$2.11 |
 
 ## Backtest (run 8 Nov 2026): 120 days, 177 coins
 
