@@ -23,8 +23,12 @@ them on a week of trades rather than one loss. First review: **Saturday 14 Novem
   - Across the 30 live trades since 18 Nov (checked on 5-minute candles): 14 came less than 60 minutes after the real
     peak. 7 won, and together they made −0.21R. The 16 that came 60+ minutes after won 11 times and made +2.11R. It's
     a small sample, but it fits the fast-second-spike losses (STRK, CASHCAT, ALGO, PNUT).
-  - **Suggested fix (not applied):** measure the peak's age on 5-minute candles and require 60+ real minutes. That
-    makes live match the backtest.
+  - **Fixed on 3 Dec at Paul's request** (`MIN_MINUTES_SINCE_PEAK = 60`). When the hourly count says the peak is
+    under 2h old, the bot now finds the peak on 5-minute candles and blocks the trade until 60 real minutes have passed.
+    Checked on past entries: STRK (6 min), ALGO (21), PNUT (51) and both USELESS trades (21) would have waited; SKY
+    (146) would still have traded. One of the blocked trades, USELESS on 2 Dec, won +2.19R. It may still have
+    qualified later, once 60 minutes had passed. Blocked setups go to the blocked-setup log, so the reviews can check
+    what the rule cost.
 
 ## Take-profit review — 1 Dec 2026 (trades 29 Nov–1 Dec, plus a TP study at Paul's request)
 

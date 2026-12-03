@@ -44,6 +44,8 @@ from moon_dump_monitor import (
 MIN_SCORE = 55
 NEAR_MISS_SCORE = 45          # 45-54 gets logged as a near-miss
 MIN_HOURS_SINCE_PEAK = 1
+MIN_MINUTES_SINCE_PEAK = 60   # real age of the peak, on 5m candles (added 3 Dec 2026: "1h" on hourly candles
+                              # could be 6 minutes, e.g. STRK 3 Dec; the backtest always entered 60+ min after)
 MAX_DROP_FROM_PEAK = -2.0     # price must be at least 2% below the peak (3% on 9-14 Nov 2026, 1% on 14-16 Nov)
 STOP_ATR_MULT = 1.5
 MAX_STOP_PCT = 10.0
@@ -209,6 +211,22 @@ def btc_filter() -> dict:
     trend = "uptrend (above rising 4h EMA)" if blocks else (
         "below 4h EMA" if not above else "above a flat/falling 4h EMA")
     return {"blocks": blocks, "price": closes[-1], "ema": ema[-1], "note": f"BTC {trend}"}
+
+
+# ---------------------------------------------------------------- peak age
+def minutes_since_peak(coin: str, peak_price: float, hours_since_peak: int) -> float | None:
+    """Real minutes since the pump peak, from 5m candles. Only needed when the hourly count says under 2h:
+    a peak 2+ hourly candles back is always at least 60 minutes old. Returns 0 if the data is missing (fail safe)."""
+    if hours_since_peak >= 2 or not peak_price:
+        return None
+    cs = fetch_candles(coin, "5m", 36)
+    if not isinstance(cs, list) or not cs:
+        return 0.0
+    at_peak = [c for c in cs if float(c["h"]) >= peak_price * 0.9995]
+    if not at_peak:
+        return 0.0
+    peak_end_ms = int(at_peak[-1]["t"]) + 300_000
+    return max(0.0, (time.time() * 1000 - peak_end_ms) / 60_000)
 
 
 # ---------------------------------------------------------------- trade levels
@@ -643,6 +661,9 @@ def main() -> None:
             block = f"score {score}"
         elif not rolled:
             block = f"not rolled over ({sd['hours_since_peak']}h, {sd['drop_from_peak']:+.1f}%)"
+        elif (peak_min := minutes_since_peak(coin, sd.get("peak_price"), sd["hours_since_peak"])) is not None \
+                and peak_min < MIN_MINUTES_SINCE_PEAK:
+            block = f"not rolled over (peak {peak_min:.0f} min ago, {sd['drop_from_peak']:+.1f}%)"
         elif btc["blocks"]:
             block = "BTC uptrend"
         elif coin in state["alerted_today"] or coin in open_coins:
