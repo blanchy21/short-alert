@@ -1397,46 +1397,7 @@
   "warned_today": {
     "connection": "2026-11-06"
   },
-  "blocked_open": [
-    {
-      "coin": "MORPHO",
-      "score": 58,
-      "entry": 1.63,
-      "stop": 1.6948535714285713,
-      "stop0": 1.6948535714285713,
-      "tp1": 1.5327196428571428,
-      "tp2": 1.4678660714285714,
-      "stop_new_rule": 1.6948535714285713,
-      "entry_ms": 1796338873619,
-      "entry_time": "2026-12-03T23:01:13.619388+00:00",
-      "change_24h": 5.79,
-      "hours_since_peak": 7,
-      "drop_from_peak": -1.19,
-      "old_rule_ok": true,
-      "funding": 9.4057e-06,
-      "oi_usd": 3195048,
-      "oi_chg_1h_pct": -0.01
-    },
-    {
-      "coin": "NEAR",
-      "score": 58,
-      "entry": 3.5055,
-      "stop": 3.701132142857143,
-      "stop0": 3.701132142857143,
-      "tp1": 3.212051785714286,
-      "tp2": 3.016419642857143,
-      "stop_new_rule": 3.701132142857143,
-      "entry_ms": 1796339137977,
-      "entry_time": "2026-12-03T23:05:37.977968+00:00",
-      "change_24h": 11.48,
-      "hours_since_peak": 1,
-      "drop_from_peak": -1.61,
-      "old_rule_ok": true,
-      "funding": 1.25e-05,
-      "oi_usd": 138762613,
-      "oi_chg_1h_pct": 1.01
-    }
-  ],
+  "blocked_open": [],
   "blocked_today": [
     "INIT"
   ],
@@ -3632,6 +3593,56 @@
       "exit_time": "2026-12-04T10:55:39.455297+00:00",
       "exit_reason_new_stop": "STOP",
       "r_new_stop": -1.0
+    },
+    {
+      "coin": "MORPHO",
+      "score": 58,
+      "entry": 1.63,
+      "stop": 1.6948535714285713,
+      "stop0": 1.6948535714285713,
+      "tp1": 1.5327196428571428,
+      "tp2": 1.4678660714285714,
+      "stop_new_rule": 1.6948535714285713,
+      "entry_ms": 1796338873619,
+      "entry_time": "2026-12-03T23:01:13.619388+00:00",
+      "change_24h": 5.79,
+      "hours_since_peak": 7,
+      "drop_from_peak": -1.19,
+      "old_rule_ok": true,
+      "funding": 9.4057e-06,
+      "oi_usd": 3195048,
+      "oi_chg_1h_pct": -0.01,
+      "exit": 1.4678660714285714,
+      "exit_reason": "TP1 + TP2",
+      "r": 2.0,
+      "exit_time": "2026-12-04T22:50:41.178234+00:00",
+      "exit_reason_new_stop": "TP1 + TP2",
+      "r_new_stop": 2.0
+    },
+    {
+      "coin": "NEAR",
+      "score": 58,
+      "entry": 3.5055,
+      "stop": 3.701132142857143,
+      "stop0": 3.701132142857143,
+      "tp1": 3.212051785714286,
+      "tp2": 3.016419642857143,
+      "stop_new_rule": 3.701132142857143,
+      "entry_ms": 1796339137977,
+      "entry_time": "2026-12-03T23:05:37.977968+00:00",
+      "change_24h": 11.48,
+      "hours_since_peak": 1,
+      "drop_from_peak": -1.61,
+      "old_rule_ok": true,
+      "funding": 1.25e-05,
+      "oi_usd": 138762613,
+      "oi_chg_1h_pct": 1.01,
+      "exit": 3.016419642857143,
+      "exit_reason": "TP1 + TP2",
+      "r": 2.0,
+      "exit_time": "2026-12-04T22:50:41.599930+00:00",
+      "exit_reason_new_stop": "TP1 + TP2",
+      "r_new_stop": 2.0
     }
   ],
   "oi_hist": {
@@ -3731,6 +3742,10 @@
       [
         1796424343679,
         170083838.0
+      ],
+      [
+        1796424639301,
+        165494742.0
       ]
     ]
   }
