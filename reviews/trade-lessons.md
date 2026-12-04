@@ -3,6 +3,57 @@
 A note on every trade, winners and losers: what happened and why. **Rules stay unchanged until the weekly review**, so we judge
 them on a week of trades rather than one loss. First review: **Saturday 14 November 2026** (covering 6–13 Nov).
 
+## After the stop: where did stopped coins go in the next 24h? (4 Dec, at Paul's request)
+Every stopped trade from 6 Nov to 4 Dec (22: 18 live, 4 paper), checked on 5-minute candles (hourly before 13 Nov).
+
+| Stop | Exit (UTC) | 24h later vs entry | If held with no stop | Highest in those 24h | Back below entry? |
+|---|---|---|---|---|---|
+| W (paper) | 6 Nov 14:40 | −3.2% | +1.54R | +4.7% | after ~4h |
+| MET | 7 Nov 13:05 | +3.1% | −1.17R | +14.1% | never |
+| BIO | 9 Nov 13:55 | −1.0% | +0.42R | +2.9% | after ~2h |
+| USUAL | 9 Nov 15:35 | +0.9% | −0.38R | +2.7% | after ~2h |
+| SOPH (paper) | 13 Nov 07:20 | +9.1% | −1.47R | +43.6% | after 0.8h |
+| MEGA | 15 Nov 09:40 | +4.1% | −0.99R | +5.6% | after ~17h |
+| VVV | 15 Nov 23:05 | +2.5% | −0.56R | +5.5% | after ~2h |
+| CASHCAT | 16 Nov 09:35 | +5.5% | −0.60R | +17.6% | never |
+| HMSTR (paper) | 17 Nov 12:15 | +3.5% | −0.84R | +4.9% | after 12.8h |
+| ETHFI | 22 Nov 13:55 | +8.2% | −1.98R | +8.9% | never |
+| JTO | 23 Nov 14:01 | +1.3% | −0.21R | +12.1% | after 13.1h |
+| NEAR | 23 Nov 14:01 | −4.0% | +0.97R | +9.3% | after 6.5h |
+| XTEN | 27 Nov 18:01 | −3.9% | +0.44R | +6.0% | after 1.0h |
+| CASHCAT | 30 Nov 01:50 | +23.8% | −4.12R | +39.1% | never |
+| CASHCAT | 30 Nov 02:45 | +18.3% | −3.40R | +32.3% | after 12.2h |
+| USELESS | 30 Nov 23:05 | +18.0% | −4.12R | +24.0% | never |
+| MET | 1 Dec 03:10 | +1.1% | −0.27R | +4.4% | after 4.0h |
+| PNUT | 2 Dec 14:05 | −3.1% | +0.74R | +2.3% | after 0.2h |
+| ALGO | 3 Dec 11:55 | +12.4% | −1.39R | +19.8% | never |
+| STRK | 3 Dec 13:01 | +6.5% | −1.14R | +35.8% | after 15.5h |
+| ZEC | 3 Dec 21:20 | +4.1% (16h so far) | −0.63R | +10.1% | after 10.9h |
+| INIT | 4 Dec 10:50 | −1.3% (3h so far) | +0.25R | +8.6% | after 1.7h |
+
+- **Most stops were right to close.** 24h later, only 6 of 22 were below our entry (W, BIO, NEAR, XTEN, PNUT and so
+  far INIT). The other 16 were still above it, by a median of about +4%.
+- **Holding with no stop would have been worse in the cases that matter.** Overall it would have lost about −18.9R
+  against about −23.2R for the stops. But that small saving comes with CASHCAT and USELESS losing about 4R each, and
+  SOPH and STRK spiking 36–44% above entry along the way. On a 3x position, those spikes risk liquidation. **The stop
+  is doing its job.**
+- **16 of 22 dipped back below our entry at some point within 24h,** but often only briefly and only just below it.
+  Re-shorting after a stop isn't obviously worth it. If it's tested, it should be a proper backtest, not a reading of
+  this table.
+- **The real "right idea, bad timing" cases** were W, NEAR, XTEN, PNUT and BIO: 5 of 22. XTEN and PNUT were both
+  shorted soon after the peak, which the 60-minute fix now blocks.
+
+### ZEC and INIT, 3–4 Dec (both after the 60-minute peak fix)
+| Coin | Entry → exit (UTC) | Score | TP1 R | Result |
+|---|---|---|---|---|
+| ZEC | 3 Dec 17:51 → 21:20 | 55 | 1.54 | **Stop, −1.02R, −$2.36** |
+| INIT | 4 Dec 00:45 → 10:50 | 55 | 1.73 (one TP, too small to split) | **Stop, −1.07R, −$1.01** |
+
+- **ZEC:** a large coin, up 13% in 24h. It spiked 10% above our entry after the stop and was back below it 11h later.
+- **INIT:** up 16% in 24h. It was stopped and then fell back below our entry within 2h.
+- **Both scored exactly 55**, the minimum. That's worth checking at the review: since 1 Dec, the score-55 trades
+  (PNUT, ALGO, ZEC, INIT) are 0 for 4.
+
 ## Live trade notes on the new targets (from 1 Dec 15:35)
 | Coin | Entry → exit (UTC) | Score | Real peak age | TP1 / TP2 R | Best R | Result |
 |---|---|---|---|---|---|---|
@@ -698,6 +749,8 @@ the bug fixed 8 Nov); the 9 Nov paper trades BOME, AVAX and MET all reached TP2.
 | 3 Dec | USELESS | live | 65 | TP1 + TP2 | +2.19 | +$2.47 |
 | 3 Dec | ALGO | live | 55 | Stop | −1.07 | −$2.90 |
 | 3 Dec | STRK | live | 58 | Stop | −1.08 | −$2.11 |
+| 3 Dec | ZEC | live | 55 | Stop | −1.02 | −$2.36 |
+| 4 Dec | INIT | live | 55 | Stop | −1.07 | −$1.01 |
 
 ## Backtest (run 8 Nov 2026): 120 days, 177 coins
 
