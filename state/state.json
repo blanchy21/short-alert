@@ -1,19 +1,8 @@
 {
-  "date": "2026-12-04",
-  "alerted_today": [
-    "ZEC",
-    "INIT"
-  ],
-  "near_misses_today": {
-    "NEAR": "54, score 54",
-    "INIT": "56, not rolled over (peak 51 min ago, -3.5%)",
-    "TRUMP": "54, score 54",
-    "ZEC": "53, score 53",
-    "BIGTIME": "75, funding -0.5000%/h too negative",
-    "MOVE": "63, funding -0.0732%/h too negative",
-    "MEGA": "49, score 49"
-  },
-  "paper_pnl_today": 0.74,
+  "date": "2026-12-05",
+  "alerted_today": [],
+  "near_misses_today": {},
+  "paper_pnl_today": 0.0,
   "last_tally_date": "2026-12-04",
   "open": [
     {
@@ -1393,14 +1382,12 @@
       "exit_time": "2026-12-04T10:50:41.632992+00:00"
     }
   ],
-  "day_start_pot": 25.49,
+  "day_start_pot": 26.34,
   "warned_today": {
     "connection": "2026-11-06"
   },
   "blocked_open": [],
-  "blocked_today": [
-    "INIT"
-  ],
+  "blocked_today": [],
   "blocked_closed": [
     {
       "coin": "STABLE",
@@ -3648,10 +3635,6 @@
   "oi_hist": {
     "BIGTIME": [
       [
-        1796421661400,
-        176943534.0
-      ],
-      [
         1796421939489,
         175746874.0
       ],
@@ -3742,6 +3725,10 @@
       [
         1796428531884,
         146435464.0
+      ],
+      [
+        1796428868704,
+        145720702.0
       ]
     ],
     "ALGO": [
@@ -3772,6 +3759,10 @@
       [
         1796428531884,
         63105714.0
+      ],
+      [
+        1796428868704,
+        64017644.0
       ]
     ]
   }
