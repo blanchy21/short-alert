@@ -5,6 +5,7 @@ Hourly moon-dump short alerts for Hyperliquid, sent to Telegram. Paper mode by d
 - `moon_dump_monitor.py` — your scanner, unchanged. Its scoring is what decides the score.
 - `short_alert.py` — runs the scan and adds the Short Seller rules:
   - score 55+, not in the Day 2 bounce zone
+  - scored on **finished hourly candles only**, and new shorts open only in the first 10 minutes after the hour (since 9 Dec 2026: scoring the half-finished candle every 5 minutes caused mid-hour entries the backtest never takes)
   - rolled over = peak at least 60 real minutes ago (checked on 5m candles since 3 Dec 2026) and price at least 2% below it (3% on 9-14 Nov 2026, 1% on 14-16 Nov); stop at least 2% above the peak
     (setups scoring 55+ that this rule blocks are logged and followed on paper, for review: no orders, no alerts)
   - no new shorts while BTC is above a rising 4h EMA21
@@ -16,7 +17,7 @@ Hourly moon-dump short alerts for Hyperliquid, sent to Telegram. Paper mode by d
   the last hour (`oi_chg_1h_pct`, from the bot's own snapshots in `oi_hist`). Log only, for the weekly review.
   A live order the exchange rejects (e.g. open interest at cap) is logged as paper with `order_error`.
 - **Manual trades are ring-fenced.** Any position the bot didn't open (e.g. Paul's `xyz:AMD`) is never touched.
-  The bot won't short that coin, it doesn't use one of the 3 open-short slots, and it's kept out of the pot:
+  The bot won't short that coin, it doesn't use the bot's open-short slot, and it's kept out of the pot:
   its unrealised P&L (gain or loss) and the margin it uses are both taken off, so the bot sizes only from money
   not tied up in it. The scan log lists them as "Ring-fenced manual positions".
 - Daily tally to Telegram at 21:00 Dublin.
@@ -86,7 +87,7 @@ The **pot** is the live account value, with each open position's unrealised gain
 - risk up to **10% of the pot** per trade (the loss if the stop hits)
 - each short uses at most **25% of the pot as margin** — in practice this limits most trades to less than 10% risk
 - up to **5× isolated**, stepped down so liquidation sits at least 1.5× the stop distance away
-- at most **3 open shorts** (positions opened elsewhere on the account count too, including HIP-3 markets such as xyz:NVDA)
+- at most **1 open short** (3 until 9 Dec 2026) (positions opened elsewhere on the account count too, including HIP-3 markets such as xyz:NVDA)
 - all open shorts at their stops + today's realised losses ≤ **20% of the day-start pot**; trades are shrunk or skipped to fit
 - **daily stop** at a 20% loss of the day-start pot — nothing new until the next Dublin day
 - BTC and ETH excluded; funding below −0.02%/h skipped

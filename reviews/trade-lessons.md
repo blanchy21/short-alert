@@ -57,6 +57,11 @@ them on a week of trades rather than one loss. First review: **Saturday 14 Novem
 4. **Not recommended:** the 2-stops daily brake (costs 5.7R), or going back to the old targets.
 5. **Optional: a paper week** to check that live now matches the backtest before risking more of the pot.
 
+**Decision, 9 Dec: Paul approved fixes 1 and 2** (finished candles with a 10-minute entry window, and max 1 open
+short). Checked against the 19 live entries since 1 Dec, the fixed code takes **none of the 9 mid-hour trades** that
+weren't backtest signals. The trades the backtest does signal appear at the next hourly close, as in the backtest.
+RUNE (open) holds the one slot until it closes. Judge at the 12 Dec review: live and backtest trades should now match.
+
 ## After the stop: where did stopped coins go in the next 24h? (4 Dec, at Paul's request)
 Every stopped trade from 6 Nov to 4 Dec (22: 18 live, 4 paper), checked on 5-minute candles (hourly before 13 Nov).
 

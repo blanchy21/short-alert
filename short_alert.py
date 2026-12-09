@@ -56,7 +56,7 @@ RISK_PCT_OF_POT = 10.0        # risk up to 10% of the pot per trade (loss if the
 MAX_MARGIN_PCT_OF_POT = 25.0  # each short uses at most a quarter of the pot as margin
 MAX_LEVERAGE = 5              # isolated, stepped down so liquidation sits well beyond the stop
 LIQ_BUFFER_MULT = 1.5         # liquidation at least 1.5x the stop distance away
-MAX_OPEN_SHORTS = 3
+MAX_OPEN_SHORTS = 1           # 3 until 9 Dec 2026; max 1 had the same backtest profit with a -2.8R worst run, not -10.5R
 MAX_TOTAL_RISK_PCT = 20.0     # open shorts at their stops + today's losses <= 20% of day-start pot
 DAILY_LOSS_PCT = 20.0         # daily stop: 20% of the day-start pot
 MAX_TP_PCT = 20.0             # take profit no further than 20% below entry
@@ -80,6 +80,7 @@ LIVE = TRADING_MODE == "live"
 
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state", "state.json")
 HOUR_MS = 3_600_000
+ENTRY_WINDOW_MIN = 10         # new shorts only in the first 10 minutes after an hourly close (added 9 Dec 2026)
 
 
 # ---------------------------------------------------------------- helpers
@@ -640,11 +641,19 @@ def main() -> None:
     btc = btc_filter()
     print(btc["note"])
 
-    # 3. Score mooners
+    # 3. Score mooners, on finished hourly candles only (from 9 Dec 2026). Scoring the half-finished candle every
+    # 5 minutes let mid-hour dips trigger shorts that the finished hour never confirmed: 9 such trades on 1-9 Dec,
+    # 8 stopped. The backtest only sees finished candles, so live now trades what the backtest tests.
+    now_ms = int(time.time() * 1000)
+    in_window = (now_ms % HOUR_MS) < ENTRY_WINDOW_MIN * 60_000
+    if not in_window:
+        print(f"New shorts only in the first {ENTRY_WINDOW_MIN} min after the hour: scores shown, no entries")
     for cand in candidates:
         coin = cand["coin"]
         candles = fetch_candles(coin, "1h", 168)
         time.sleep(0.08)
+        if isinstance(candles, list):
+            candles = [c for c in candles if int(c["t"]) + HOUR_MS <= now_ms]   # drop the unfinished candle
         if not isinstance(candles, list) or len(candles) < 50:
             continue
         chg = calc_24h_change(candles)
@@ -673,15 +682,17 @@ def main() -> None:
         elif day_stopped:
             block = "day-stop hit"
         elif bot_open >= MAX_OPEN_SHORTS:
-            block = f"{MAX_OPEN_SHORTS} shorts already open"
+            block = f"{MAX_OPEN_SHORTS} short{'s' if MAX_OPEN_SHORTS > 1 else ''} already open"
+        elif not in_window:
+            block = "waiting for the hourly close"
 
         print(f"{coin:<8} {chg:+6.1f}% score {score:>3} {sd['bounce_risk']:<8} -> {block or 'ALERT'}")
 
         if block:
-            if score >= NEAR_MISS_SCORE and block != "already alerted/open today":
+            if score >= NEAR_MISS_SCORE and block not in ("already alerted/open today", "waiting for the hourly close"):
                 note_near_miss(state, coin, score, block)
             # Scored enough and only the rolled-over rule stopped it: log what the trade would have been
-            if (block.startswith("not rolled over") and not btc["blocks"] and cand["funding"] >= MIN_FUNDING
+            if (in_window and block.startswith("not rolled over") and not btc["blocks"] and cand["funding"] >= MIN_FUNDING
                     and coin not in state["alerted_today"] and coin not in open_coins):
                 try:
                     log_blocked(state, coin, score, chg, sd, candles, oi_fields(cand))
