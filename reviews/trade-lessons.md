@@ -805,6 +805,18 @@ the bug fixed 8 Nov); the 9 Nov paper trades BOME, AVAX and MET all reached TP2.
 | 3 Dec | STRK | live | 58 | Stop | −1.08 | −$2.11 |
 | 3 Dec | ZEC | live | 55 | Stop | −1.02 | −$2.36 |
 | 4 Dec | INIT | live | 55 | Stop | −1.07 | −$1.01 |
+| 4 Dec | ZK | live | 56 | TP1 (one TP) | +1.48 | +$1.75 |
+| 5 Dec | ZEC | live | 63 | 24h exit | +0.42 | +$0.89 |
+| 6 Dec | ZETA | live | 70 | Stop (mid-hour entry, not a backtest signal) | −1.01 | −$1.47 |
+| 6 Dec | ZETA | live | 56 | Stop (not a backtest signal) | −1.03 | −$1.22 |
+| 6 Dec | ALGO | live | 60 | Stop | −1.03 | −$2.35 |
+| 7 Dec | ZETA | live | 58 | Stop | −1.05 | −$0.96 |
+| 7 Dec | FARTCOIN | live | 61 | Stop (mid-hour entry, not a backtest signal) | −1.04 | −$1.13 |
+| 7 Dec | LINEA | live | 56 | Stop | −1.07 | −$0.73 |
+| 8 Dec | FOGO | live | 56 | 24h exit (not a backtest signal) | +0.21 | +$0.16 |
+| 8 Dec | XMR | live | 56 | Stop (not a backtest signal) | −1.01 | −$0.88 |
+| 9 Dec | PONS | live | 58 | 24h exit | +0.14 | +$0.10 |
+| 9 Dec | ACE | live | 60 | 24h exit | −0.06 | −$0.07 |
 
 ## Backtest (run 8 Nov 2026): 120 days, 177 coins
 
