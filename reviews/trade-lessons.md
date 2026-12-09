@@ -3,6 +3,60 @@
 A note on every trade, winners and losers: what happened and why. **Rules stay unchanged until the weekly review**, so we judge
 them on a week of trades rather than one loss. First review: **Saturday 14 November 2026** (covering 6–13 Nov).
 
+## Review — 9 Dec 2026: why the pot fell from about $31 to $18 (1–9 Dec)
+
+**The result:** 18 live trades closed from 1 Dec 15:35 to 9 Dec. **2 won at their targets (USELESS +2.19R, ZK
++1.48R), 4 were small 24h exits, and 12 were stopped: −8.2R, −$12.90.** RUNE is still open. At 10% risk per trade,
+12 stops in 18 trades takes about 40% off the pot.
+
+**Are the signals wrong? No: the live bot isn't trading the signals the backtest tests.**
+- A fresh backtest to 9 Dec with today's exact rules shows **+11.5R over the last 30 days and +3.8R over the last 14**
+  (130 days in all: +26.4R). From 1 Dec 16:00 it takes 15 trades for **+5.5R**. Live took 18 for **−8.2R**.
+- **Trade by trade:** 9 of the live trades match backtest trades (USELESS, ZK, INIT, ZEC 4 Dec, ALGO 5 Dec, ZETA 7 Dec,
+  LINEA, PONS, ACE), with similar results.
+- **The other 9 live trades were never signalled by the backtest: PNUT, ALGO 3 Dec, STRK, ZEC 3 Dec, ZETA 5 Dec,
+  ZETA 6 Dec, FARTCOIN, FOGO and XMR. 8 of the 9 were stopped.** That's about −8R, which accounts for the whole loss.
+- **Why:** the live scan runs every 5 minutes and scores a **half-finished hourly candle**.
+  - A dip mid-hour can briefly put the coin 2% below its peak, and a few minutes of data can flatter the score.
+  - The bot shorts the dip. Then the hour closes back up, and the setup never existed on a finished candle.
+  - The backtest only ever looks at finished hourly candles, so it never takes these trades.
+  - Most of the stops came 1–4 hours after a mid-hour entry (ZETA 19:31, ALGO 09:10, FARTCOIN 03:46, ZEC 17:51).
+- **Market:** BTC fell 11–14% in 24h on 3–5 Dec, then bounced 7% on 6–7 Dec. The coins we shorted were pumping
+  against that: ZETA rose 64–84% in the 24h after our stops. Shorting pumped alts is hardest when money rotates into
+  a few of them. The backtest's weekly results show bad weeks before (weeks 38–40 lost 7.7R in a row), but **this
+  fortnight wasn't one of them on finished candles.**
+
+**Grokbot's three fixes, backtested** (130 days; last 30 days in brackets):
+
+| Rules | Trades | Win % | Total R | Avg R per trade | Worst run |
+|---|---|---|---|---|---|
+| Live now (max 3) | 131 | 55% | +26.4 (+11.5) | +0.20 | −10.5 |
+| 24h no re-short after a stop | 127 | 55% | +25.5 (+12.1) | +0.20 | −10.5 |
+| Max 2 open | 103 | 59% | +28.4 (+9.8) | +0.28 | −8.5 |
+| No entries after 2 stops in a day | 120 | 53% | +20.7 (+10.0) | +0.17 | −8.7 |
+| All three together | 97 | 59% | +26.4 (+11.6) | +0.27 | −7.1 |
+| Max 1 open | 61 | 66% | +26.1 (+6.9) | +0.43 | **−2.8** |
+| Old targets (before 1 Dec), max 3 | 139 | 59% | +8.2 (+2.9) | +0.06 | −11.3 |
+| Score 60+ | 93 | 56% | +22.3 (+20.9) | +0.24 | −10.3 |
+
+- **The cooldown** makes no real difference. **Max 2** helps a little. **The 2-stops daily brake** costs 5.7R: it
+  blocks the winners that come after bad mornings. All three together match today's profit with a shallower worst run.
+- **None of Grokbot's fixes would have prevented this fortnight,** because the losing trades weren't signals the
+  rules were meant to take. The 24h cooldown would have blocked only ZETA's second and third shorts.
+- **The new take-profits aren't the cause:** the old targets made less in every window, including the last 14 days
+  (−1.2R against +3.8R).
+- Score 60+ looks great over the last 30 days but is weaker over the whole period. That smells of luck; not recommended.
+
+**Recommended fixes:**
+1. **Score and enter only on finished hourly candles** (the root cause). Ignore the in-progress candle, and only open
+   new shorts in the first 10 minutes after each hourly close. That's what the backtest does, so live and backtest
+   finally trade the same thing. The 60-minute peak check stays as a safety net.
+2. **Max 1 open short.** The same profit over 130 days, with a worst run of −2.8R against −10.5R. With the pot at $18,
+   avoiding another deep losing run matters more than ever.
+3. **Optional: the 24h no-re-short after a stop.** It's harmless in the backtest and stops a ZETA-style repeat.
+4. **Not recommended:** the 2-stops daily brake (costs 5.7R), or going back to the old targets.
+5. **Optional: a paper week** to check that live now matches the backtest before risking more of the pot.
+
 ## After the stop: where did stopped coins go in the next 24h? (4 Dec, at Paul's request)
 Every stopped trade from 6 Nov to 4 Dec (22: 18 live, 4 paper), checked on 5-minute candles (hourly before 13 Nov).
 
