@@ -61,6 +61,7 @@ MAX_TOTAL_RISK_PCT = 20.0     # open shorts at their stops + today's losses <= 2
 DAILY_LOSS_PCT = 20.0         # daily stop: 20% of the day-start pot
 MAX_TP_PCT = 20.0             # take profit no further than 20% below entry
 TP1_CLOSE_FRACTION = 0.5      # take half at TP1, the rest at TP2
+FEE_ROUND_TRIP = 0.0009        # 0.045% taker in and out (used only to estimate P&L when fills are missing)
 BREAKEVEN_PCT = 0.1           # after TP1, stop moves to 0.1% below entry (covers both fees)
 BREAKEVEN_MARGIN_PCT = 0.3    # ...but only once price is at least 0.3% below that level (else it fires at once)
 OLD_MAX_DROP_FROM_PEAK = -1.0 # the rule before 9 Nov 2026; used only to label blocked setups in the log
@@ -342,8 +343,15 @@ def manage_live_trade(t: dict, trader, marks: dict, now_ms: int):
         trader.cancel_all(coin)  # leftover stop/TP order
         forced = None
     fills = trader.closing_fills(coin, t["entry_ms"])
-    if fills is None:
-        return "closed", (marks.get(coin, t["entry"]), forced or "CLOSED (no fills found)", 0.0)
+    for _ in range(5):  # a fill we just made can take a few seconds to show (SUSHI 11 Dec was saved as $0.00)
+        if fills is not None:
+            break
+        time.sleep(2)
+        fills = trader.closing_fills(coin, t["entry_ms"])
+    if fills is None:  # estimate from the mark rather than record $0.00
+        px = marks.get(coin, t["entry"])
+        est = (t["entry"] - px) * t.get("size", 0) - FEE_ROUND_TRIP * t["entry"] * t.get("size", 0)
+        return "closed", (px, (forced or "CLOSED") + " (no fills found, P&L estimated)", est)
     return "closed", (fills["exit"], forced or classify_exit(t, fills.get("last_px", fills["exit"])), fills["pnl_usd"])
 
 
