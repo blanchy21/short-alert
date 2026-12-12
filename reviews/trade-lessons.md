@@ -62,6 +62,20 @@ short). Checked against the 19 live entries since 1 Dec, the fixed code takes **
 weren't backtest signals. The trades the backtest does signal appear at the next hourly close, as in the backtest.
 RUNE (open) holds the one slot until it closes. Judge at the 12 Dec review: live and backtest trades should now match.
 
+## Live trade notes after the 9 Dec fix (finished candles, max 1 open short)
+
+- **RUNE** (opened 8 Dec 13:01 under the old code, score 58): closed 9 Dec 11:55 at 0.45928, **+0.95R, +$1.02**. It
+  closed on the exchange before TP1 (0.4438) rather than by the bot's stop, targets or 24h exit, so the state shows
+  "CLOSED". It went the right way: down 4.4% from entry.
+- **SUSHI** (10 Dec 09:01, score 61, the first entry on the new code): it opened in the 10-minute window after an
+  hourly close, as designed. It never reached TP1 (0.12024) or the stop, and the 24h exit on 11 Dec 09:01 closed it flat:
+  **0.00R, $0.00**.
+- **The cost of max 1:** two setups were blocked while SUSHI held the slot. In the blocked-setup log, **XTEN**
+  (10 Dec 14:01) hit TP1 + TP2 for **+2.14R**, and **HEMI** (11 Dec 07:01) made **+1.43R**. Weigh this at the review
+  against the smaller losing runs that max 1 gives.
+- **12 Dec 08:05 UTC:** one run hit a Hyperliquid 504 timeout during Hyperliquid's scheduled network upgrade. The
+  next run at 08:10 was normal. Nothing was open, so nothing was at risk.
+
 ## After the stop: where did stopped coins go in the next 24h? (4 Dec, at Paul's request)
 Every stopped trade from 6 Nov to 4 Dec (22: 18 live, 4 paper), checked on 5-minute candles (hourly before 13 Nov).
 
@@ -822,6 +836,8 @@ the bug fixed 8 Nov); the 9 Nov paper trades BOME, AVAX and MET all reached TP2.
 | 8 Dec | XMR | live | 56 | Stop (not a backtest signal) | −1.01 | −$0.88 |
 | 9 Dec | PONS | live | 58 | 24h exit | +0.14 | +$0.10 |
 | 9 Dec | ACE | live | 60 | 24h exit | −0.06 | −$0.07 |
+| 9 Dec | RUNE | live | 58 | closed on exchange | +0.95 | +$1.02 |
+| 11 Dec | SUSHI | live | 61 | 24h exit | 0.00 | $0.00 |
 
 ## Backtest (run 8 Nov 2026): 120 days, 177 coins
 
