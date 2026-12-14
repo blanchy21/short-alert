@@ -7,7 +7,7 @@
     "MORPHO": "48, score 48"
   },
   "paper_pnl_today": 0.0,
-  "last_tally_date": "2026-12-13",
+  "last_tally_date": "2026-12-14",
   "open": [],
   "closed": [
     {
@@ -1732,27 +1732,7 @@
   "warned_today": {
     "connection": "2026-12-13"
   },
-  "blocked_open": [
-    {
-      "coin": "TAO",
-      "score": 60,
-      "entry": 155.93,
-      "stop": 159.6425,
-      "stop0": 159.6425,
-      "tp1": 149.925,
-      "tp2": 146.64875,
-      "stop_new_rule": 163.3836,
-      "entry_ms": 1797264070538,
-      "entry_time": "2026-12-14T16:01:10.538988+00:00",
-      "change_24h": 5.06,
-      "hours_since_peak": 0,
-      "drop_from_peak": -2.65,
-      "old_rule_ok": false,
-      "funding": 1.25e-05,
-      "oi_usd": 15214834,
-      "oi_chg_1h_pct": 0.71
-    }
-  ],
+  "blocked_open": [],
   "blocked_today": [
     "TAO"
   ],
@@ -5198,14 +5178,35 @@
       "exit_time": "2026-12-12T07:05:33.768959+00:00",
       "exit_reason_new_stop": "24h TIME EXIT (after TP1)",
       "r_new_stop": 1.02
+    },
+    {
+      "coin": "TAO",
+      "score": 60,
+      "entry": 155.93,
+      "stop": 159.6425,
+      "stop0": 159.6425,
+      "tp1": 149.925,
+      "tp2": 146.64875,
+      "stop_new_rule": 163.3836,
+      "entry_ms": 1797264070538,
+      "entry_time": "2026-12-14T16:01:10.538988+00:00",
+      "change_24h": 5.06,
+      "hours_since_peak": 0,
+      "drop_from_peak": -2.65,
+      "old_rule_ok": false,
+      "funding": 1.25e-05,
+      "oi_usd": 15214834,
+      "oi_chg_1h_pct": 0.71,
+      "exit": 146.64875,
+      "exit_reason": "TP1 + TP2",
+      "r": 2.06,
+      "exit_time": "2026-12-14T21:01:05.591668+00:00",
+      "exit_reason_new_stop": "TP1 + TP2",
+      "r_new_stop": 1.03
     }
   ],
   "oi_hist": {
     "MON": [
-      [
-        1797274533356,
-        2712790378.0
-      ],
       [
         1797274863736,
         2714535664.0
@@ -5301,13 +5302,13 @@
       [
         1797281732479,
         2719481754.0
+      ],
+      [
+        1797282062855,
+        2721779108.0
       ]
     ],
     "STRK": [
-      [
-        1797274533356,
-        305532878.20000005
-      ],
       [
         1797274863736,
         313870112.40000004
@@ -5403,6 +5404,10 @@
       [
         1797281732479,
         314633957.6
+      ],
+      [
+        1797282062855,
+        313884848.6
       ]
     ]
   }
