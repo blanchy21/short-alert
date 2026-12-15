@@ -62,6 +62,30 @@ short). Checked against the 19 live entries since 1 Dec, the fixed code takes **
 weren't backtest signals. The trades the backtest does signal appear at the next hourly close, as in the backtest.
 RUNE (open) holds the one slot until it closes. Judge at the 12 Dec review: live and backtest trades should now match.
 
+## Check — 15 Dec 2026: no trade since 11 Dec. Are the rules too strict?
+
+**No error found: the live bot is doing what the backtest does.** With today's rules, the backtest found only one
+setup from 11 Dec 09:00 to 14 Dec 10:00: **BABY** (11 Dec 09:00, +1.74R). Live skipped it on negative funding
+(−0.28%/h), which the backtest doesn't model. The last 24h can't be judged yet. The live near-miss log agrees: the best
+scorers (LIT 68, VVV 68, HEMI 63, TAO 60, ETHFI 58) were all still within an hour of their peak or less than 2% below it.
+
+| Rules (130 days to 15 Dec) | Trades | Total | Worst run | Last 30 days | Extra trades 11–14 Dec |
+|---|---|---|---|---|---|
+| **Live now (max 1)** | 62 | **+28.2R** | **−2.8R** | +7.1R | — |
+| Score 50+ | 79 | +27.3R | −3.8R | +9.6R | none |
+| Drop 1% from peak (not 2%) | 71 | +27.6R | −4.1R | +9.7R | none |
+| Peak any age (drop 2%) | 74 | +27.3R | −4.9R | +14.0R | INIT +2.11R |
+| Peak any age, drop 1% | 84 | +30.2R | −6.4R | +16.0R | INIT +2.11R |
+| Score 50 + drop 1% | 86 | +32.0R | −5.1R | +10.0R | KAS +1.01R |
+| No BTC filter | 114 | +30.7R | −6.8R | +10.0R | CASHCAT +0.65R |
+| No BTC filter, max 3 | 278 | +36.2R | −19.2R | +17.5R | CASHCAT, LIT (+1.73R both) |
+
+**Verdict:** loosening any one rule adds at most about 2R over 130 days and roughly doubles the worst losing run.
+Dropping the BTC filter with max 3 makes the most (+36R), but with a −19R losing run, which would wipe out a $20 pot at
+10% risk per trade. The quiet spell is the market, not a mistake: on the live rules the backtest trades about once every
+two days, and it often goes 3–4 days without a trade. **No change.** The roll-over rule ("peak any age") is the one to
+watch: it's ahead over the last 30 days. Check it again at the 19 Dec review.
+
 ## Review — 12 Dec 2026: the first days on finished candles and max 1 open short (9–12 Dec)
 
 **The result:** the pot went from $18.40 (9 Dec) to **$20.03 (+9%)**. RUNE made +$1.02 and SUSHI about +$0.60.
