@@ -82,8 +82,8 @@ scorers (LIT 68, VVV 68, HEMI 63, TAO 60, ETHFI 58) were all still within an hou
 
 **Verdict:** loosening any one rule adds at most about 2R over 130 days and roughly doubles the worst losing run.
 Dropping the BTC filter with max 3 makes the most (+36R), but with a −19R losing run, which would wipe out a $20 pot at
-10% risk per trade. The quiet spell is the market, not a mistake: on the live rules the backtest trades about once every
-two days, and it often goes 3–4 days without a trade. **No change.** The roll-over rule ("peak any age") is the one to
+10% risk per trade. The quiet spell is the market, not a mistake: on the live rules the backtest makes 62 trades in 130 days,
+about one every two days, so a few quiet days is normal. **No change.** The roll-over rule ("peak any age") is the one to
 watch: it's ahead over the last 30 days. Check it again at the 19 Dec review.
 
 ## Review — 12 Dec 2026: the first days on finished candles and max 1 open short (9–12 Dec)
