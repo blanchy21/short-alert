@@ -12,6 +12,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 import backtest as bt, short_alert as sa, rules_study as rs
 from datetime import datetime, timezone
 H = bt.HOUR
+OLD_FILTER = -0.0002   # the live funding filter until 22 Dec 2026 (hourly rate)
 CACHE = os.path.join(HERE, "cache", "funding.json")
 FUND = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 end_ms = (int(time.time()*1000)//H)*H; start_ms = end_ms - (132*24)*H
@@ -38,7 +39,7 @@ def setup(win, key, v):
     s = orig_setup(win, key, v)
     if s and v.get("ff"):
         close = int(win[-1]["t"]) + H
-        if rate_at(key[0], close) < sa.MIN_FUNDING:
+        if rate_at(key[0], close) < OLD_FILTER:
             return None
     return s
 def follow(t, after, v):
@@ -71,7 +72,7 @@ for name, tr in rs.TRADES_OUT.items():
     print(f"{name:<44}{a[0]:>4}{a[1]:>+8.1f}{a[2]:>+10.1f}{a[3]:>+8.1f} | {b[0]:>3} {b[2]:>+6.1f}R | {c[0]:>3} {c[2]:>+6.1f}R")
 blocked = []
 for x in rs.TRADES_OUT["Max 3, no funding filter"]:
-    if rate_at(x["coin"], x["t"]) < sa.MIN_FUNDING:
+    if rate_at(x["coin"], x["t"]) < OLD_FILTER:
         blocked.append((x, x["r"] + sum_rates(x["coin"], x["t"], x["t"]+x["held"]*H)*x["entry"]/x["Rd"]))
 print(f"\nMax-3 trades the funding filter would block: {len(blocked)}, gross {sum(b[0]['r'] for b in blocked):+.1f}R, net of funding {sum(b[1] for b in blocked):+.1f}R, stopped {sum(b[0]['stopped'] for b in blocked)}")
 for x, net in blocked:

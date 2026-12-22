@@ -68,7 +68,8 @@ OLD_MAX_DROP_FROM_PEAK = -1.0 # the rule before 9 Nov 2026; used only to label b
 MIN_TP1_R = 1.5               # TP1 at least 1.5x the real stop distance below entry (0.75x before widening until 1 Dec 2026)
 MIN_TP2_R = 2.5               # TP2 at least 2.5x the real stop distance below entry (added 1 Dec 2026, TP study)
 EXCLUDED_COINS = {"BTC", "ETH"}
-MIN_FUNDING = -0.0002         # hourly rate (-0.02%/h); skip if more negative (shorts paying heavily)
+MIN_FUNDING = None            # funding filter off from 22 Dec 2026 (was -0.0002/h: it blocked 18 trades in 130 days, 13 won,
+                              # +7.9R after funding; backtest/funding_study.py). Set a negative hourly rate to turn it back on
 OI_HISTORY_MS = 2 * 3_600_000 # keep 2h of open-interest snapshots per candidate coin (log only, for the review)
 PAPER_START_POT = 58.0        # paper mode's starting pot (USD)
 LEGACY_RISK_USD = 1.16        # risk of trades logged before sizing changed
@@ -685,7 +686,7 @@ def main() -> None:
             block = "BTC uptrend"
         elif coin in state["alerted_today"] or coin in open_coins:
             block = "already alerted/open today"
-        elif cand["funding"] < MIN_FUNDING:
+        elif MIN_FUNDING is not None and cand["funding"] < MIN_FUNDING:
             block = f"funding {cand['funding']*100:.4f}%/h too negative"
         elif day_stopped:
             block = "day-stop hit"
@@ -700,7 +701,8 @@ def main() -> None:
             if score >= NEAR_MISS_SCORE and block not in ("already alerted/open today", "waiting for the hourly close"):
                 note_near_miss(state, coin, score, block)
             # Scored enough and only the rolled-over rule stopped it: log what the trade would have been
-            if (in_window and block.startswith("not rolled over") and not btc["blocks"] and cand["funding"] >= MIN_FUNDING
+            if (in_window and block.startswith("not rolled over") and not btc["blocks"]
+                    and (MIN_FUNDING is None or cand["funding"] >= MIN_FUNDING)
                     and coin not in state["alerted_today"] and coin not in open_coins):
                 try:
                     log_blocked(state, coin, score, chg, sd, candles, oi_fields(cand))

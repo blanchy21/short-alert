@@ -90,7 +90,7 @@ The **pot** is the live account value, with each open position's unrealised gain
 - at most **1 open short** (3 until 9 Dec 2026) (positions opened elsewhere on the account count too, including HIP-3 markets such as xyz:NVDA)
 - all open shorts at their stops + today's realised losses ≤ **20% of the day-start pot**; trades are shrunk or skipped to fit
 - **daily stop** at a 20% loss of the day-start pot — nothing new until the next Dublin day
-- BTC and ETH excluded; funding below −0.02%/h skipped
+- BTC and ETH excluded. No funding filter since 22 Dec 2026 (shorts used to be skipped below −0.02%/h; the backtest with real funding showed it cost about 4.7R over 130 days)
 
 In live mode each alert:
 1. opens a market short at that size
