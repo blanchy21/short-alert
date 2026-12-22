@@ -62,6 +62,53 @@ short). Checked against the 19 live entries since 1 Dec, the fixed code takes **
 weren't backtest signals. The trades the backtest does signal appear at the next hourly close, as in the backtest.
 RUNE (open) holds the one slot until it closes. Judge at the 12 Dec review: live and backtest trades should now match.
 
+## Check — 22 Dec 2026: were we better off under the old method? (covers the missed 19 Dec review)
+
+**Live trades since the 9 Dec fix:**
+- **LIT** (15 Dec 23:01, score 63): went nowhere, and the 24h exit closed it at **−0.87R, −$1.11**. The backtest took
+  the same trade, at −0.85R.
+- **PUMP** (17 Dec 06:01, score 56): same story, the 24h exit closed it at **−0.41R, −$0.40**. The backtest took PUMP
+  an hour later, at −0.64R.
+- With SUSHI (+0.80R), that's **3 trades, −0.48R, −$0.91**. The pot went from $18.40 to $18.51 after RUNE closed.
+
+**Old method against new, live:** under the old method (mid-hour scoring, max 3), 1–9 Dec lost **−8.2R
+(−$12.90) on 18 trades**. Since the fix, live has lost −0.48R on 3. **The old method was not better.** Its extra trades
+were the ones that lost.
+
+**Old method against new, backtest (130 days to 22 Dec 22:00):**
+
+| Rules | Trades | Total | Worst run | Last 30 days | Last 14 days |
+|---|---|---|---|---|---|
+| Max 3, new targets | 137 | +27.8R | −10.5R | +6.8R | +2.2R |
+| Max 3, old targets | 145 | +10.5R | −11.2R | +2.3R | +2.8R |
+| Max 2, new targets | 108 | +31.4R | −8.5R | +7.3R | +4.0R |
+| **Max 1, new targets (live)** | 64 | **+27.2R** | **−2.8R** | +4.2R | +1.6R |
+| Max 1, old targets | 72 | +18.3R | −4.2R | +4.5R | +3.6R |
+
+The old targets have done slightly better over the last 14 days, but they're far behind over 130 days. Keep the new
+targets.
+
+**What actually cost us: the funding filter.** Since 9 Dec, the backtest on the live rules makes **+1.51R**; live
+made −0.48R. The difference is the funding filter (skip a short when hourly funding is below −0.02%/h). It blocked
+**BABY** (11 Dec, −0.40%/h) and **NOT** (17 Dec, −0.50%/h). The backtest ignores funding, and both hit TP1 + TP2.
+Even after paying funding they'd have made **+1.40R and +1.69R**.
+
+Over 130 days, with real hourly funding history (backtest/funding_study.py):
+
+| Rules | Trades | R before funding | R after funding | Worst run | Last 30 days (after funding) |
+|---|---|---|---|---|---|
+| Max 1, no funding filter | 64 | +27.2R | **+25.5R** | −2.8R | +3.0R |
+| **Max 1 + funding filter (live)** | 59 | +20.7R | **+20.8R** | −3.1R | +0.4R |
+| Max 3, no funding filter | 137 | +27.8R | +25.0R | −10.4R | +4.5R |
+| Max 3 + funding filter | 125 | +19.2R | +19.5R | −10.7R | +2.6R |
+
+- **The filter blocked 18 trades over 130 days. 13 of them won. Together they made +7.9R even after paying funding.**
+  Coins with heavily negative funding are often crowded shorts on a pumped coin, and that pump tends to fade.
+- Funding at the −0.5%/h cap costs a short about 12% of the position a day. But these trades usually hit their
+  targets within hours, so the funding paid was small (NOT: 1.6% over 4h).
+- **Recommendation:** remove the funding filter. With max 1, that's worth about **+4.7R over 130 days**, with no
+  deeper losing run. **Not changed yet: waiting for Paul's OK.**
+
 ## Check — 15 Dec 2026: no trade since 11 Dec. Are the rules too strict?
 
 **No error found: the live bot is doing what the backtest does.** With today's rules, the backtest found only one
@@ -901,6 +948,8 @@ the bug fixed 8 Nov); the 9 Nov paper trades BOME, AVAX and MET all reached TP2.
 | 9 Dec | ACE | live | 60 | 24h exit | −0.06 | −$0.07 |
 | 9 Dec | RUNE | live | 58 | closed on exchange | +0.95 | +$1.02 |
 | 11 Dec | SUSHI | live | 61 | 24h exit | +0.80 | +$0.60 |
+| 16 Dec | LIT | live | 63 | 24h exit | −0.87 | −$1.11 |
+| 18 Dec | PUMP | live | 56 | 24h exit | −0.41 | −$0.40 |
 
 ## Backtest (run 8 Nov 2026): 120 days, 177 coins
 
