@@ -62,6 +62,34 @@ short). Checked against the 19 live entries since 1 Dec, the fixed code takes **
 weren't backtest signals. The trades the backtest does signal appear at the next hourly close, as in the backtest.
 RUNE (open) holds the one slot until it closes. Judge at the 12 Dec review: live and backtest trades should now match.
 
+## Check — 29 Dec 2026: should we drop the 24h exit? (Paul: "it only leads to losses, the token usually drops after it")
+
+**Live:** the 24h exit has closed 12 live trades for **+1.83R, and 8 of them won**. The losses come from the stops (26 trades, −27.6R).
+If those 12 had been held on, with the same stop and target:
+
+| Held on for | Total for the 12 | Hit target | Hit stop |
+|---|---|---|---|
+| 0h (the 24h exit) | **+1.83R** | — | — |
+| +24h | +0.21R | 5 | 5 |
+| +48h | −0.11R | 5 | 5 |
+| +72h | +0.51R | 5 | 5 |
+
+LIT and PUMP, the two recent 24h losses, would both have gone on to hit their full stops (−1.00R each).
+
+**Backtest, 130 days, max 1, same entry window for every hold:**
+
+| Exit after | Trades | Total | Worst run | Last 30 days |
+|---|---|---|---|---|
+| 12h | 81 | +13.7R | −4.8R | +5.7R |
+| **24h (live)** | 62 | **+25.2R** | **−2.8R** | +4.2R |
+| 36h | 55 | +17.2R | −3.0R | −1.0R |
+| 48h | 50 | +22.8R | −3.0R | +0.3R |
+| 72h | 48 | +19.1R | −3.0R | +0.1R |
+| 120h (no real limit) | 43 | +22.5R | −3.0R | +2.7R |
+
+Holding longer turns 24h exits into stops: the stop rate goes from 27% to 42–44%. It also keeps the one slot busy,
+so fewer trades get taken. **Recommendation: keep the 24h exit.** It wasn't changed. Waiting for Paul's call.
+
 ## Check — 22 Dec 2026: were we better off under the old method? (covers the missed 19 Dec review)
 
 **Live trades since the 9 Dec fix:**
