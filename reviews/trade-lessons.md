@@ -62,6 +62,17 @@ short). Checked against the 19 live entries since 1 Dec, the fixed code takes **
 weren't backtest signals. The trades the backtest does signal appear at the next hourly close, as in the backtest.
 RUNE (open) holds the one slot until it closes. Judge at the 12 Dec review: live and backtest trades should now match.
 
+## Bot disabled — 30 Dec 2026, 11:15 UTC (Paul: "it is clearly not going to plan")
+
+- Paul switched the bot off after three stop-outs in a row. The GitHub workflow is disabled (`gh workflow disable short-alert.yml`), so cron-job.org's triggers no longer start a run. The 11:17 UTC trigger started nothing.
+- Nothing was open at shutdown. The pot was **$14.72**.
+- The last three trades all hit their stops:
+  - **FOGO** (score 55): shorted at 0.00134 on 28 Dec 20:01, stopped at 0.001453 on 29 Dec 12:50. **−1.04R, −$1.18.**
+  - **BANANA** (score 58): shorted at 3.2243 on 29 Dec 14:01, stopped at 3.6386 at 19:10. The fill was well past the 3.5467 stop. **−1.29R, −$1.67.**
+  - **ZEC** (score 63): shorted at 865.28 on 30 Dec 00:01, stopped at 910.57 at 05:15. **−1.07R, −$0.92.**
+- Lesson: in all three the pump kept going through the stop within 5–17 hours. The backtest's edge (+25R over 130 days) hasn't shown up live: since 1 Dec the live record is clearly negative.
+- To switch it back on: `gh workflow enable short-alert.yml`. The keys still expire on 2027-02-04.
+
 ## Check — 29 Dec 2026: should we drop the 24h exit? (Paul: "it only leads to losses, the token usually drops after it")
 
 **Live:** the 24h exit has closed 12 live trades for **+1.83R, and 8 of them won**. The losses come from the stops (26 trades, −27.6R).
@@ -978,6 +989,9 @@ the bug fixed 8 Nov); the 9 Nov paper trades BOME, AVAX and MET all reached TP2.
 | 11 Dec | SUSHI | live | 61 | 24h exit | +0.80 | +$0.60 |
 | 16 Dec | LIT | live | 63 | 24h exit | −0.87 | −$1.11 |
 | 18 Dec | PUMP | live | 56 | 24h exit | −0.41 | −$0.40 |
+| 29 Dec | FOGO | live | 55 | stop | −1.04 | −$1.18 |
+| 29 Dec | BANANA | live | 58 | stop | −1.29 | −$1.67 |
+| 30 Dec | ZEC | live | 63 | stop | −1.07 | −$0.92 |
 
 ## Backtest (run 8 Nov 2026): 120 days, 177 coins
 
